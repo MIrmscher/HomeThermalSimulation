@@ -36,12 +36,13 @@ homethermal/
   weather.py     outside temperature profiles (constant, step, daily sinusoid)
   heating.py     heating power controllers (constant, hysteresis, schedule,
                  scheduled thermostat)
+  config.py      JSON configuration loader
   plot.py        matplotlib plotting of temperatures and heating power
 examples/
   two_room_house.py  three-day simulation of a two-room house with plot
   step_change.py     step change in outside temperature with relaxation plot
-  my_house.py        three-storey house: ground-floor living room, four
-                     first-floor rooms, unheated attic room
+  my_house.py        three-storey house driven by my_house.json
+  my_house.json      house definition: rooms, walls, heating, weather
 tests/          pytest suite
 ```
 
@@ -93,6 +94,34 @@ from homethermal.plot import plot_temperatures
 
 plot_temperatures(result)
 ```
+
+## Configuring a house in JSON
+
+Whole houses can be described in a JSON file and loaded without writing
+code — see `examples/my_house.json` for a complete three-storey house:
+
+```python
+from homethermal.config import load_configuration
+
+configuration = load_configuration("examples/my_house.json")
+result = configuration.run()
+```
+
+The file has four sections:
+
+- `house` — room list (`name`, `floor_area`, `ceiling_height`, `u_value`,
+  `external_wall_area`, optional `window_area`, `window_u_value`,
+  `air_change_rate`, `initial_temperature`) and `interior_walls`
+  (`between` two room names, `area`, `u_value`; a wall without `area`
+  uses the floor area of the second room, which fits floor/ceiling slabs
+  between storeys).
+- `heating` — per-room controllers with a `type` of `constant`,
+  `hysteresis`, `schedule_power`, `schedule_thermostat` or `none`, plus
+  their parameters (`setpoint`, `power`, `on_hours`, `off_hours`, ...).
+- `weather` — `constant`, `step` or `sinusoidal_daily` outside
+  temperature with its parameters.
+- `simulation` — `time_step` (s), `duration` (s), optional
+  `record_interval` (s).
 
 ## Development
 

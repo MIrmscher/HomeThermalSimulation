@@ -1,0 +1,91 @@
+{
+  "house": {
+    "name": "Family house",
+    "rooms": [
+      {
+        "name": "Living room",
+        "floor_area": 35.0,
+        "ceiling_height": 2.6,
+        "u_value": 0.4,
+        "external_wall_area": 45.0,
+        "window_area": 8.0,
+        "initial_temperature": 20.0
+      },
+      {
+        "name": "Bedroom A",
+        "floor_area": 16.0,
+        "ceiling_height": 2.6,
+        "u_value": 0.4,
+        "external_wall_area": 20.0,
+        "window_area": 3.0,
+        "initial_temperature": 18.0
+      },
+      {
+        "name": "Bedroom B",
+        "floor_area": 14.0,
+        "ceiling_height": 2.6,
+        "u_value": 0.4,
+        "external_wall_area": 16.0,
+        "window_area": 2.0,
+        "initial_temperature": 18.0
+      },
+      {
+        "name": "Office",
+        "floor_area": 12.0,
+        "ceiling_height": 2.6,
+        "u_value": 0.4,
+        "external_wall_area": 12.0,
+        "window_area": 2.0,
+        "initial_temperature": 19.0
+      },
+      {
+        "name": "Bathroom",
+        "floor_area": 8.0,
+        "ceiling_height": 2.6,
+        "u_value": 0.4,
+        "external_wall_area": 6.0,
+        "window_area": 1.0,
+        "initial_temperature": 20.0
+      },
+      {
+        "name": "Attic room",
+        "floor_area": 25.0,
+        "ceiling_height": 2.2,
+        "u_value": 0.6,
+        "external_wall_area": 45.0,
+        "window_area": 2.0,
+        "initial_temperature": 15.0
+      }
+    ],
+    "interior_walls": [
+      { "between": ["Bedroom A", "Bedroom B"], "area": 6.0, "u_value": 2.0 },
+      { "between": ["Bedroom A", "Office"], "area": 5.0, "u_value": 2.0 },
+      { "between": ["Bedroom B", "Bathroom"], "area": 4.0, "u_value": 2.0 },
+      { "between": ["Office", "Bathroom"], "area": 4.0, "u_value": 2.0 },
+      { "between": ["Living room", "Bedroom A"], "u_value": 1.5 },
+      { "between": ["Living room", "Bedroom B"], "u_value": 1.5 },
+      { "between": ["Living room", "Office"], "u_value": 1.5 },
+      { "between": ["Living room", "Bathroom"], "u_value": 1.5 },
+      { "between": ["Bedroom A", "Attic room"], "area": 10.0, "u_value": 0.4 },
+      { "between": ["Bedroom B", "Attic room"], "area": 8.0, "u_value": 0.4 },
+      { "between": ["Office", "Attic room"], "area": 7.0, "u_value": 0.4 }
+    ]
+  },
+  "heating": {
+    "Living room": { "type": "hysteresis", "setpoint": 21.0, "power": 2500.0 },
+    "Bedroom A": { "type": "hysteresis", "setpoint": 19.0, "power": 1000.0 },
+    "Bedroom B": { "type": "hysteresis", "setpoint": 19.0, "power": 900.0 },
+    "Office": { "type": "schedule_thermostat", "setpoint": 20.0, "power": 1000.0, "on_hours": 7, "off_hours": 19 },
+    "Bathroom": { "type": "hysteresis", "setpoint": 23.0, "power": 1500.0 },
+    "Attic room": { "type": "none" }
+  },
+  "weather": {
+    "type": "sinusoidal_daily",
+    "mean_temperature": 4.0,
+    "amplitude": 5.0
+  },
+  "simulation": {
+    "time_step": 60.0,
+    "duration": 259200.0
+  }
+}
