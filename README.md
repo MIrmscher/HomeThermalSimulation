@@ -33,10 +33,12 @@ default one-minute time step it is stable for realistic room parameters.
 homethermal/
   models.py      Room, InteriorWall, House data models and derived physics
   simulation.py  forward-Euler solver and SimulationResult time series
-  weather.py     outside temperature profiles
+  weather.py     outside temperature profiles (constant, step, daily sinusoid)
   heating.py     heating power controllers (constant, hysteresis, schedule)
+  plot.py        matplotlib plotting of temperatures and heating power
 examples/
   two_room_house.py  three-day simulation of a two-room house with plot
+  step_change.py     step change in outside temperature with relaxation plot
 tests/          pytest suite
 ```
 
@@ -65,6 +67,28 @@ controllers = [
 
 result = simulate(house, outside, heating_controllers=controllers)
 print(result.temperatures_of("Living room")[-1])
+```
+
+Outside-temperature profiles include a step change of a defined magnitude:
+
+```python
+from homethermal import step_profile
+
+outside = step_profile(
+    initial_temperature=10.0,
+    final_temperature=-5.0,
+    n_steps=2880,
+    step_time=6 * 3600.0,
+    time_step=60.0,
+)
+```
+
+Results can be plotted per room (matplotlib is the optional `plot` extra):
+
+```python
+from homethermal.plot import plot_temperatures
+
+plot_temperatures(result)
 ```
 
 ## Development

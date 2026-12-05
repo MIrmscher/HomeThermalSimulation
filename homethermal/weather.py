@@ -10,6 +10,25 @@ def constant_profile(value: float, n_steps: int) -> np.ndarray:
     return np.full(n_steps, float(value))
 
 
+def step_profile(
+    initial_temperature: float,
+    final_temperature: float,
+    n_steps: int,
+    step_time: float,
+    time_step: float,
+) -> np.ndarray:
+    """A single step change in outside temperature.
+
+    The temperature holds at ``initial_temperature`` until ``step_time``
+    (in seconds since the start), then jumps to ``final_temperature`` for
+    the remainder of the series.
+    """
+    step_index = int(round(step_time / time_step))
+    profile = np.full(n_steps, float(initial_temperature))
+    profile[step_index:] = float(final_temperature)
+    return profile
+
+
 def sinusoidal_daily_profile(
     mean_temperature: float,
     amplitude: float,
