@@ -55,3 +55,38 @@ def schedule_power(max_power: float, on_hours, off_hours) -> callable:
         return max_power if is_on else 0.0
 
     return controller
+
+
+def schedule_thermostat(
+    setpoint: float,
+    power: float,
+    on_hours: float,
+    off_hours: float,
+    hysteresis: float = 0.5,
+) -> callable:
+    """A thermostat that only operates during a daily time window.
+
+    Outside ``on_hours``..``off_hours`` the heater is off; inside the
+    window it cycles with hysteresis around ``setpoint``.
+    """
+    on_hours = float(on_hours) % 24.0
+    off_hours = float(off_hours) % 24.0
+    on = False
+
+    def controller(temperature: float, time: float) -> float:
+        nonlocal on
+        hour = (time / 3600.0) % 24.0
+        if on_hours < off_hours:
+            within = on_hours <= hour < off_hours
+        else:
+            within = hour >= on_hours or hour < off_hours
+        if not within:
+            on = False
+            return 0.0
+        if on and temperature >= setpoint:
+            on = False
+        elif not on and temperature <= setpoint - hysteresis:
+            on = True
+        return power if on else 0.0
+
+    return controller

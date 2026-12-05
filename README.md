@@ -34,11 +34,14 @@ homethermal/
   models.py      Room, InteriorWall, House data models and derived physics
   simulation.py  forward-Euler solver and SimulationResult time series
   weather.py     outside temperature profiles (constant, step, daily sinusoid)
-  heating.py     heating power controllers (constant, hysteresis, schedule)
+  heating.py     heating power controllers (constant, hysteresis, schedule,
+                 scheduled thermostat)
   plot.py        matplotlib plotting of temperatures and heating power
 examples/
   two_room_house.py  three-day simulation of a two-room house with plot
   step_change.py     step change in outside temperature with relaxation plot
+  my_house.py        three-storey house: ground-floor living room, four
+                     first-floor rooms, unheated attic room
 tests/          pytest suite
 ```
 

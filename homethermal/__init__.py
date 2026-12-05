@@ -3,7 +3,12 @@
 from .models import House, InteriorWall, Room
 from .simulation import SimulationResult, simulate
 from .weather import constant_profile, sinusoidal_daily_profile, step_profile
-from .heating import constant_power, hysteresis_controller, schedule_power
+from .heating import (
+    constant_power,
+    hysteresis_controller,
+    schedule_power,
+    schedule_thermostat,
+)
 
 __all__ = [
     "House",
@@ -17,4 +22,5 @@ __all__ = [
     "constant_power",
     "hysteresis_controller",
     "schedule_power",
+    "schedule_thermostat",
 ]
